@@ -10,6 +10,7 @@ use Livewire\Attributes\Url;
 use App\Models\KeuanganJurnal;
 use App\Models\PengadaanTagihan;
 use App\Models\KepegawaianAbsensi;
+use App\Models\PasienPaketPrabayar;
 use App\Models\PengadaanPemesanan;
 use App\Models\KeuanganJurnalDetail;
 
@@ -63,6 +64,11 @@ class Home extends Component
         return Pembayaran::where('tanggal', 'like', date('Y-m') . '%')->get();
     }
 
+    public function getDataPembelianPrabayarBulanIni()
+    {
+        return PasienPaketPrabayar::where('tanggal', 'like', date('Y-m') . '%')->get();
+    }
+
     public function getDataPengadaanBarangJatuhTempo()
     {
         return PengadaanTagihan::with('supplier', 'pengadaanPemesanan')
@@ -89,6 +95,7 @@ class Home extends Component
             [
                 'dataJadwalShiftPegawai' => auth()->user()->kepegawaian_pegawai_id ? $this->getDataJadwalShiftPegawai() : [],
                 'dataPembayaranBulanIni' => $this->getDataPembayaranBulanIni(),
+                'dataPembelianPrabayarBulanIni' => $this->getDataPembelianPrabayarBulanIni(),
                 'dataPengeluaranBulanIni' => $this->getDataPengeluaranBulanIni(),
                 'dataPengadaanBarangJatuhTempo' => $this->getDataPengadaanBarangJatuhTempo(),
             ]
